@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="ro">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#17251f">
+<title>Cartea lui Dumnezeu — KYRIE ELEISON</title>
+<style>
+:root{--bg:#f4f0e5;--paper:#fffdf7;--ink:#202a24;--muted:#66736a;--green:#203b30;--gold:#b58a43;--line:#e4ddce}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Georgia,serif}
+header{background:linear-gradient(120deg,#17251f,#315342);color:#fff;padding:28px 20px 24px;text-align:center;border-bottom:4px solid var(--gold)}
+header .mark{font:700 12px Arial;letter-spacing:.28em;color:#e8c987}h1{font-size:clamp(27px,5vw,42px);margin:8px 0 2px}header p{margin:4px auto;max-width:680px;color:#e6e9e3}
+.kyrie{font:700 13px Arial;letter-spacing:.22em;color:#e8c987;margin-top:12px}
+nav{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;padding:12px;background:#fffaf0;border-bottom:1px solid var(--line);position:sticky;top:0;z-index:5}
+button,.btn{border:1px solid #c9b991;background:#fffdf7;color:var(--green);padding:9px 13px;border-radius:20px;font:600 13px Arial;cursor:pointer}
+button.primary{background:var(--green);color:white;border-color:var(--green)}button:disabled{opacity:.45;cursor:not-allowed}
+main{max-width:1100px;margin:22px auto;padding:0 16px 50px}
+.hero{background:var(--paper);border:1px solid var(--line);border-radius:16px;padding:22px;display:grid;grid-template-columns:1.4fr 1fr;gap:20px;box-shadow:0 8px 25px #34250b0a}
+.hero h2{margin:0 0 8px;font-size:25px}.hero p{margin:5px 0;color:var(--muted)}
+.stats{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}.stat{background:#f4efe3;border-radius:12px;padding:12px}.stat strong{display:block;font:700 22px Arial;color:var(--green)}
+.section-title{display:flex;align-items:end;justify-content:space-between;gap:12px;margin:28px 0 12px}.section-title h2{margin:0;font-size:24px}
+.controls{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0}
+input,select,textarea{font:15px Arial;padding:10px 12px;border:1px solid #d5cbb8;border-radius:10px;background:#fffdf8;color:var(--ink);min-width:0}
+#search{flex:1;min-width:180px}.filters{display:flex;gap:8px;flex-wrap:wrap}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(245px,1fr));gap:13px}
+.card{background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:16px;display:flex;flex-direction:column;min-height:190px}
+.tag{font:700 10px Arial;letter-spacing:.12em;text-transform:uppercase;color:#8b672b}
+.card h3{margin:7px 0 5px;font-size:19px}.card p{margin:0 0 12px;color:#59655d;flex:1;font-size:14px}
+.card .meta{font:12px Arial;color:#7a8179;margin-bottom:10px}
+.card-actions{display:flex;gap:7px;flex-wrap:wrap}
+.reader{background:var(--paper);border:1px solid var(--line);border-radius:15px;padding:22px;margin-top:20px}
+.reader h2{margin:4px 0}.reader .body{white-space:pre-line;font-size:18px;line-height:1.8;max-width:780px}
+.audio{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0}
+.panel{background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:18px;margin-top:18px}
+.formgrid{display:grid;grid-template-columns:1fr 1fr;gap:10px}.formgrid textarea{grid-column:1/-1;min-height:110px}
+footer{text-align:center;padding:25px;color:#788078;font:12px Arial}
+.small{font:12px Arial;color:var(--muted)}.notice{background:#f7f0dc;border-left:3px solid var(--gold);padding:10px 13px;color:#655333;font:13px Arial;margin-top:12px}
+.hidden{display:none!important}
+@media(max-width:680px){.hero{grid-template-columns:1fr}.formgrid{grid-template-columns:1fr}.formgrid textarea{grid-column:auto}.section-title{align-items:start;flex-direction:column}}
+</style>
+</head>
+<body>
+<header>
+ <div class="mark">O CARTE DESCHISĂ PENTRU OMENIRE</div>
+ <h1>Cartea lui Dumnezeu</h1>
+ <p>O bibliotecă a înțelepciunii, credințelor, întrebărilor și tradițiilor lumii — pentru cititori și ascultători.</p>
+ <div class="kyrie">KYRIE ELEISON · KYRIE ELEISON · KYRIE ELEISON</div>
+</header>
+<nav>
+ <button class="primary" data-view="library">Bibliotecă</button>
+ <button data-view="reader">Cartea deschisă</button>
+ <button data-view="add">Adaugă o învățătură</button>
+ <button data-view="about">Despre proiect</button>
+</nav>
+<main>
+<section id="library">
+ <div class="hero">
+  <div><div class="tag">Un singur loc · text și audio</div><h2>Înțelepciunea se citește. Înțelepciunea se ascultă.</h2>
+  <p>Explorează idei din religii, filosofii, mitologii și tradiții ale omenirii. Citește textele, apoi apasă „Ascultă” pentru redare vocală în browser.</p>
+  <div class="notice">Aceasta este o ediție de început, cu prezentări originale și rezumate educative. Nu pretinde că include deja toate textele sau toate tradițiile lumii. Respectăm diferențele dintre credință, mit, filosofie și istorie.</div></div>
+  <div class="stats"><div class="stat"><strong id="count">0</strong><span>învățături în bibliotecă</span></div><div class="stat"><strong>2</strong><span>moduri: citire + ascultare</span></div><div class="stat"><strong>∞</strong><span>loc pentru noi tradiții</span></div><div class="stat"><strong>RO</strong><span>limba ediției de început</span></div></div>
+ </div>
+ <div class="section-title"><h2>Explorează învățăturile</h2><span class="small">Caută după titlu, tradiție sau idee</span></div>
+ <div class="controls"><input id="search" placeholder="Caută: bunătate, Buddha, Socrate…"><select id="category"><option value="">Toate categoriile</option><option>Religii</option><option>Filosofie</option><option>Mitologii</option><option>Tradiții și înțelepciune</option></select></div>
+ <div id="cards" class="cards"></div>
+</section>
+<section id="reader" class="hidden">
+ <div class="reader"><div class="tag">Lectură și audiție</div><h2 id="readTitle">Alege o învățătură din bibliotecă</h2><div class="small" id="readMeta"></div>
+ <div class="audio"><button class="primary" id="speak">▶ Ascultă</button><button id="pause">Ⅱ Pauză</button><button id="resume">Continuă</button><button id="stop">■ Oprește</button><select id="voice" aria-label="Voce"><option value="">Voce implicită</option></select></div>
+ <div class="body" id="readBody">Deschide o învățătură din bibliotecă pentru a începe.</div>
+ <div class="notice">Redarea folosește vocile disponibile pe dispozitivul sau browserul tău. Disponibilitatea limbilor și vocilor depinde de sistem.</div></div>
+</section>
+<section id="add" class="hidden">
+ <div class="panel"><div class="tag">Biblioteca crește prin contribuții</div><h2>Adaugă o învățătură</h2>
+ <p class="small">Poți salva local o notă, o idee sau o prezentare. Conținutul adăugat rămâne în acest browser pe acest dispozitiv.</p>
+ <form id="addForm" class="formgrid">
+ <input id="newTitle" required placeholder="Titlul învățăturii">
+ <select id="newCategory"><option>Religii</option><option>Filosofie</option><option>Mitologii</option><option>Tradiții și înțelepciune</option></select>
+ <input id="newSource" placeholder="Învățător / tradiție / sursă">
+ <textarea id="newBody" required placeholder="Scrie textul sau rezumatul învățăturii…"></textarea>
+ <button class="primary" type="submit">Salvează în biblioteca mea</button>
+ </form></div>
+</section>
+<section id="about" class="hidden">
+ <div class="panel"><div class="tag">Misiunea proiectului</div><h2>O carte deschisă, nu o singură voce</h2>
+ <p>„Cartea lui Dumnezeu — KYRIE ELEISON” este gândită ca o bibliotecă deschisă pentru cititori și ascultători. Poate găzdui în timp prezentări ale marilor tradiții religioase, ale filosofilor, ale învățătorilor, ale zeilor și personajelor mitologice din culturile lumii, precum și reflecții despre natură, viață, dreptate, compasiune și pace.</p>
+ <p>Fiecare tradiție trebuie prezentată cu numele ei corect, context istoric și respect. O poveste mitologică nu este prezentată automat ca fapt istoric; o credință este descrisă ca ceea ce cred adepții ei; iar interpretările diferite trebuie marcate ca atare.</p>
+ <p>Formula proiectului este <strong>KYRIE ELEISON</strong>, repetată ca fir simbolic al cărții. În această ediție, formula KYRIE ELEISON este firul simbolic al întregii biblioteci.</p>
+ <div class="notice">Pentru o ediție publică amplă, textele originale, traducerile și înregistrările audio trebuie verificate pentru acuratețe, drepturi de autor și permisiunea de publicare.</div></div>
+</section>
+</main>
+<footer>CARTEA LUI DUMNEZEU · KYRIE ELEISON · Ediție de început</footer>
+<script>
+const entries=[
+{ id:"biblie",title:"Iubirea aproapelui",category:"Religii",source:"Tradiția creștină · prezentare originală",body:"În învățătura creștină, iubirea aproapelui este o chemare la milă, iertare și grijă față de celălalt. Omul este îndemnat să nu răspundă răului cu rău, să-i ajute pe cei aflați în nevoie și să judece cu smerenie.\\n\\nÎntrebare pentru cititor: Cum pot transforma astăzi un gest mic într-un ajutor adevărat pentru cineva?" },
+{ id:"buddha",title:"Calea de mijloc",category:"Religii",source:"Budism · învățătura atribuită lui Buddha",body:"Calea de mijloc este prezentată în budism ca o cale care evită atât răsfățul și atașamentul excesiv, cât și asprimea extremă față de sine. Ea pune accent pe înțelegere, conduită etică și cultivarea minții.\\n\\nÎntrebare: Ce obicei m-ar ajuta să trăiesc cu mai multă măsură și claritate?" },
+{ id:"confucius",title:"Respectul și buna purtare",category:"Filosofie",source:"Confucius · tradiția confuciană",body:"În tradiția confuciană, caracterul se formează prin învățare, respect, responsabilitate și grija față de familie și comunitate. Conducătorul este chemat să fie un exemplu moral, nu doar să poruncească.\\n\\nÎntrebare: Cum pot arăta respect prin faptele mele, nu doar prin cuvinte?" },
+{ id:"socrate",title:"Cunoaște-te pe tine însuți",category:"Filosofie",source:"Socrate · filosofia greacă",body:"Metoda socratică folosește întrebări pentru a cerceta ideile și pentru a descoperi contradicțiile. În loc să accepte imediat o afirmație, omul este încurajat să întrebe ce înseamnă, ce dovezi o susțin și dacă este dreaptă.\\n\\nÎntrebare: Ce credință a mea ar merita cercetată cu răbdare?" },
+{ id:"laozi",title:"Puterea blândeții",category:"Filosofie",source:"Laozi · tradiția daoistă",body:"Textele daoiste descriu valoarea simplității, a echilibrului și a armoniei cu Dao, calea fundamentală a existenței. Apa este adesea folosită ca imagine a blândeții: nu se luptă pentru slavă, dar poate modela piatra în timp.\\n\\nÎntrebare: Unde ar fi mai înțelept să răspund cu calm decât cu forță?" },
+{ id:"ma-at",title:"Adevăr, echilibru și dreptate",category:"Mitologii",source:"Egiptul antic · Ma’at",body:"Ma’at reprezenta în religia egipteană antică adevărul, ordinea, echilibrul și dreptatea. Ideea amintea că viața comunității depinde de respectarea unei ordini morale și de responsabilitatea fiecăruia.\\n\\nÎntrebare: Ce pot îndrepta în viața mea pentru a aduce mai mult echilibru?" },
+{ id:"zeus",title:"Zeus și ordinea lumii",category:"Mitologii",source:"Mitologia greacă · Zeus",body:"În mitologia greacă, Zeus este conducătorul zeilor olimpieni și este asociat cu cerul, fulgerul, ospitalitatea și ordinea. Relatările despre el sunt mituri transmise în variante diferite, nu biografii istorice.\\n\\nDe cercetat: Cum reflectă miturile grecești ideile antice despre putere, lege și responsabilitate?" },
+{ id:"hindu",title:"Acțiunea fără atașament",category:"Religii",source:"Bhagavad Gita · tradiția hindusă",body:"Bhagavad Gita discută datoria, discernământul și acțiunea. O idee centrală este să îți îndeplinești responsabilitățile cu seriozitate, fără să fii stăpânit de dorința de a controla fiecare rezultat. Interpretările diferă între școlile hinduse.\\n\\nÎntrebare: Pot face ceea ce este drept chiar și atunci când rezultatul nu este garantat?" },
+{ id:"indigenous",title:"Relația cu pământul și comunitatea",category:"Tradiții și înțelepciune",source:"Temă întâlnită în diverse tradiții indigene · fără a le uniformiza",body:"Numeroase comunități indigene au păstrat învățături despre responsabilitatea față de pământ, apă, animale și generațiile viitoare. Tradițiile sunt foarte diferite între ele; fiecare trebuie ascultată în propriul context și, când este posibil, prin vocile comunităților respective.\\n\\nÎntrebare: Ce resursă a naturii pot proteja printr-o alegere concretă?" },
+{ id:"stoici",title:"Stăpânirea lucrurilor care depind de noi",category:"Filosofie",source:"Stoicism · Epictet și alți filosofi",body:"Stoicii disting între ceea ce depinde de noi — judecățile, alegerile și acțiunile noastre — și ceea ce nu controlăm pe deplin. Exercițiul nu înseamnă indiferență, ci folosirea înțeleaptă a energiei și asumarea propriei conduite.\\n\\nÎntrebare: Ce pas bun pot face acum, fără să aștept să controlez totul?" }
+];
+let active=null;
+const $=s=>document.querySelector(s);
+function allEntries(){let custom=[];try{custom=JSON.parse(localStorage.getItem("kyrieCustom")||"[]")}catch{}return [...entries,...custom]}
+function render(){const q=$("#search").value.toLowerCase(),cat=$("#category").value;const data=allEntries().filter(x=>(!cat||x.category===cat)&&[x.title,x.source,x.body,x.category].join(" ").toLowerCase().includes(q));$("#count").textContent=allEntries().length;$("#cards").innerHTML=data.map(x=>`<article class="card"><div class="tag">${esc(x.category)}</div><h3>${esc(x.title)}</h3><div class="meta">${esc(x.source)}</div><p>${esc(x.body.slice(0,145))}${x.body.length>145?"…":""}</p><div class="card-actions"><button class="primary" data-open="${esc(x.id)}">Deschide</button><button data-audio="${esc(x.id)}">▶ Ascultă</button></div></article>`).join("")||"<p>Nu am găsit rezultate. Încearcă alt cuvânt.</p>";}
+function esc(s){return String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
+function openEntry(id){active=allEntries().find(x=>x.id===id);if(!active)return;$("#readTitle").textContent=active.title;$("#readMeta").textContent=active.category+" · "+active.source;$("#readBody").textContent=active.body;show("reader");}
+function show(id){["library","reader","add","about"].forEach(x=>$("#"+x).classList.toggle("hidden",x!==id));document.querySelectorAll("nav button").forEach(b=>b.classList.toggle("primary",b.dataset.view===id));}
+function speak(){if(!active)return;if(!("speechSynthesis"in window)){alert("Redarea vocală nu este disponibilă în acest browser.");return}speechSynthesis.cancel();let u=new SpeechSynthesisUtterance(active.title+". "+active.body);u.lang="ro-RO";const v=speechSynthesis.getVoices().find(v=>v.name===$("#voice").value);if(v)u.voice=v;speechSynthesis.speak(u)}
+function loadVoices(){if(!("speechSynthesis"in window))return;let vs=speechSynthesis.getVoices();$("#voice").innerHTML='<option value="">Voce implicită</option>'+vs.map(v=>`<option value="${esc(v.name)}">${esc(v.name)} (${esc(v.lang)})</option>`).join("")}
+document.querySelectorAll("nav button").forEach(b=>b.addEventListener("click",()=>show(b.dataset.view)));
+$("#search").addEventListener("input",render);$("#category").addEventListener("change",render);
+$("#cards").addEventListener("click",e=>{let b=e.target.closest("button");if(!b)return;if(b.dataset.open)openEntry(b.dataset.open);if(b.dataset.audio){openEntry(b.dataset.audio);setTimeout(speak,80)}});
+$("#speak").onclick=speak;$("#pause").onclick=()=>speechSynthesis.pause();$("#resume").onclick=()=>speechSynthesis.resume();$("#stop").onclick=()=>speechSynthesis.cancel();
+$("#addForm").addEventListener("submit",e=>{e.preventDefault();let arr=[];try{arr=JSON.parse(localStorage.getItem("kyrieCustom")||"[]")}catch{}arr.push({id:"custom-"+Date.now(),title:$("#newTitle").value,category:$("#newCategory").value,source:$("#newSource").value||"Contribuție personală",body:$("#newBody").value});localStorage.setItem("kyrieCustom",JSON.stringify(arr));e.target.reset();render();show("library");alert("Învățătura a fost salvată în biblioteca acestui browser.")});
+if("speechSynthesis"in window){loadVoices();speechSynthesis.onvoiceschanged=loadVoices}
+render();
+</script>
+</body></html>
